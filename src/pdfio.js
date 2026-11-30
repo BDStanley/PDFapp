@@ -100,6 +100,7 @@ export async function importAnnotations(bytes) {
         /* leave anything we cannot parse untouched */
       }
     });
+    list.push(...readRemarks(ctx, entries, removeRefs));
     if (!removeRefs.size) return;
     // Also drop popups that belong to the annotations we lifted out.
     entries.forEach((ref) => {
@@ -116,6 +117,81 @@ export async function importAnnotations(bytes) {
 
   const baseBytes = changed ? await doc.save({ useObjectStreams: false }) : bytes;
   return { baseBytes, annotsBySrc, encrypted: false };
+}
+
+// ---------- comments made in other apps ----------
+
+// What each kind of markup is called in the comment's header.
+const REMARK_KINDS = {
+  Caret: 'Insert', StrikeOut: 'Strike-out', Underline: 'Underline', Squiggly: 'Squiggly underline',
+  FreeText: 'Text box', Square: 'Rectangle', Circle: 'Oval', Line: 'Line', PolyLine: 'Line', Polygon: 'Shape',
+  Ink: 'Drawing', Stamp: 'Stamp', FileAttachment: 'Attachment', Sound: 'Sound',
+};
+const NOT_REMARKS = new Set(['Popup', 'Link', 'Widget', 'Highlight', 'Text']);
+
+// PDF dates look like D:20261129191134+01'00'.
+function pdfDate(s) {
+  const m = /^D:(\d{4})(\d{2})?(\d{2})?(\d{2})?(\d{2})?(\d{2})?/.exec(s || '');
+  if (!m) return '';
+  const [, y, mo = '01', d = '01', h = '00', mi = '00'] = m;
+  return `${y}-${mo}-${d} ${h}:${mi}`;
+}
+
+/**
+ * Comments attached to markup that PDFapp does not edit (Acrobat's strike-outs, inserted text, replaced
+ * text, underlines, shapes, drawings and so on). The markup stays in the file, drawn by pdf.js and saved
+ * unchanged; the model gets a read-only "remark" carrying its comment, so the comment can be read.
+ * Acrobat's "replace text" is a caret that holds the comment plus a strike-out grouped with it (/IRT to the
+ * caret, /RT /Group): the pair becomes one remark that knows which text was struck out.
+ */
+function readRemarks(ctx, entries, lifted) {
+  const out = [];
+  const dicts = entries.map((ref) => ({ ref, dict: ctx.lookupMaybe(ref, PDFDict) })).filter((e) => e.dict);
+  const sub = (d) => d.get(PDFName.of('Subtype'))?.toString().slice(1);
+  const refKey = (r) => (r ? r.toString() : '');
+  // Group members point at their group's main annotation.
+  const members = new Map();
+  for (const { dict } of dicts) {
+    if (dict.get(PDFName.of('RT'))?.toString() !== '/Group') continue;
+    const k = refKey(dict.get(PDFName.of('IRT')));
+    if (!members.has(k)) members.set(k, []);
+    members.get(k).push(dict);
+  }
+  const quadsOf = (d) => {
+    const qp = arr(d.lookupMaybe(PDFName.of('QuadPoints'), PDFArray));
+    const q = [];
+    if (qp) for (let i = 0; i + 8 <= qp.length; i += 8) q.push(qp.slice(i, i + 8));
+    return q;
+  };
+  for (const { ref, dict } of dicts) {
+    try {
+      const s = sub(dict);
+      if (!s || NOT_REMARKS.has(s) || lifted.has(ref)) continue;
+      if (dict.get(PDFName.of('RT'))?.toString() === '/Group') continue; // shown with its group's main annotation
+      const contents = textOf(dict.get(PDFName.of('Contents'))).replace(/\r\n?/g, '\n').trim();
+      if (!contents) continue;
+      const r = arr(dict.lookupMaybe(PDFName.of('Rect'), PDFArray));
+      if (!r) continue;
+      const group = members.get(refKey(ref)) || [];
+      const struck = group.filter((g) => sub(g) === 'StrikeOut').flatMap(quadsOf);
+      const own = ['StrikeOut', 'Underline', 'Squiggly'].includes(s) ? quadsOf(dict) : [];
+      let kind = REMARK_KINDS[s] || s;
+      if (s === 'Caret' && struck.length) kind = 'Replace';
+      const color = arr(dict.lookupMaybe(PDFName.of('C'), PDFArray));
+      out.push({
+        id: newId(), type: 'remark', kind,
+        x: Math.max(r[0], r[2]), y: Math.max(r[1], r[3]),
+        contents,
+        author: textOf(dict.get(PDFName.of('T'))),
+        date: pdfDate(textOf(dict.get(PDFName.of('M'))) || textOf(dict.get(PDFName.of('CreationDate')))),
+        quads: struck.length ? struck : own,
+        color: color && color.length === 3 ? color : [0.2, 0.4, 0.9],
+      });
+    } catch {
+      /* a comment we cannot read is left out */
+    }
+  }
+  return out;
 }
 
 // ---------- appearance streams ----------

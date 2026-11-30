@@ -917,9 +917,80 @@ function renderAnnots(i) {
       d.innerHTML = NOTE_SVG(a.color);
       d.title = a.contents ? a.contents : 'Empty comment (click to edit)';
       pe.ann.append(d);
+    } else if (a.type === 'remark') {
+      const [x, y] = vp.convertToViewportPoint(a.x, a.y);
+      const d = document.createElement('div');
+      d.className = 'ann-remark' + (selected ? ' selected' : '');
+      d.dataset.id = a.id;
+      d.style.left = `${x}px`;
+      d.style.top = `${y}px`;
+      d.innerHTML = NOTE_SVG(a.color);
+      d.title = `${a.author ? a.author + ': ' : ''}${a.contents}`;
+      pe.ann.append(d);
     }
   }
   if (S.openNote && S.openNote.page === i) showNotePopup(i);
+  if (S.openRemark && S.openRemark.page === i) showRemarkPopup(i);
+}
+
+// ---------------------------------------------------------------- comments made in other apps (read-only)
+function remarkHead(a) {
+  const when = a.date ? new Date(a.date.replace(' ', 'T')) : null;
+  const date = when && !isNaN(when) ? when.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  return [a.author, date, a.kind].filter(Boolean).join(' · ');
+}
+
+async function remarkText(i, a) {
+  if (a.text !== undefined) return a.text;
+  if (!a.quads?.length) return (a.text = '');
+  try {
+    a.text = textUnderQuads(await getTextContent(S.model.pages[i].src), a.quads);
+  } catch {
+    a.text = '';
+  }
+  return a.text;
+}
+
+function showRemarkPopup(i) {
+  const a = findAnnot(i, S.openRemark.id);
+  if (!a) {
+    S.openRemark = null;
+    return;
+  }
+  const vp = viewportFor(i);
+  const [x, y] = vp.convertToViewportPoint(a.x, a.y);
+  const pop = document.createElement('div');
+  pop.className = 'note-pop remark-pop';
+  pop.style.left = `${Math.min(Math.max(4, x + 16), vp.width - 268)}px`;
+  pop.style.top = `${Math.max(4, Math.min(y - 10, vp.height - 150))}px`;
+  pop.innerHTML = `<div class="nh"><span></span><span><button class="cls" title="Close">✕</button></span></div><div class="rq" hidden></div><div class="rb"></div>`;
+  pop.querySelector('.nh span').textContent = remarkHead(a);
+  pop.querySelector('.rb').textContent = a.contents;
+  pop.querySelector('.cls').onclick = () => closeRemarkPopup();
+  pop.addEventListener('mousedown', (e) => e.stopPropagation());
+  S.pe[i].ann.append(pop);
+  remarkText(i, a).then((t) => {
+    const q = pop.querySelector('.rq');
+    if (!t || !pop.isConnected) return;
+    q.textContent = `${a.kind === 'Replace' ? 'Struck out' : 'Marked'}: “${t}”`;
+    q.hidden = false;
+  });
+}
+
+function openRemarkPopup(i, id) {
+  commitEdits();
+  const prev = S.openRemark;
+  S.openRemark = { page: i, id };
+  S.sel = { page: i, id };
+  if (prev && prev.page !== i) renderAnnots(prev.page);
+  renderAnnots(i);
+}
+
+function closeRemarkPopup() {
+  const or = S.openRemark;
+  if (!or) return;
+  S.openRemark = null;
+  renderAnnots(or.page);
 }
 
 function quadToScreen(vp, q) {
@@ -1076,6 +1147,7 @@ function closeNotePopup() {
 // ---------------------------------------------------------------- annotation commands
 function deleteAnnot(page = S.sel?.page, id = S.sel?.id, undoSnap) {
   if (page == null || !id || !guardEdit()) return;
+  if (findAnnot(page, id)?.type === 'remark') return; // comments made in other apps are read-only
   if (S.editing?.id === id) {
     S.editing = null;
   }
@@ -1208,6 +1280,14 @@ pagesDiv.addEventListener('mousedown', (e) => {
   // Clicks on existing text boxes / notes.
   const textEl = e.target.closest('.ann-text');
   const noteEl = e.target.closest('.ann-note');
+  const remarkEl = e.target.closest('.ann-remark');
+  if (remarkEl) {
+    e.preventDefault();
+    const id = remarkEl.dataset.id;
+    if (S.openRemark?.id === id) return closeRemarkPopup();
+    return openRemarkPopup(i, id);
+  }
+  if (S.openRemark) closeRemarkPopup();
   if (textEl) {
     const id = textEl.dataset.id;
     if (S.editing?.id === id) return; // clicking inside the box being edited
@@ -1443,10 +1523,14 @@ pagesDiv.addEventListener('contextmenu', (e) => {
     items.push({ label: 'Copy', key: kb('Ctrl+C'), run: () => copyText(text) });
     items.push('-');
   }
-  const annEl = e.target.closest('.ann-text, .ann-note');
+  const annEl = e.target.closest('.ann-text, .ann-note, .ann-remark');
   const hl = annEl ? null : hitHighlight(i, x, y);
   const id = annEl?.dataset.id || hl?.id;
-  if (id) {
+  if (id && findAnnot(i, id)?.type === 'remark') {
+    items.push({ label: 'Show comment', run: () => openRemarkPopup(i, id) });
+    items.push({ label: 'Copy comment', run: () => copyText(findAnnot(i, id).contents) });
+    items.push('-');
+  } else if (id) {
     select(i, id);
     const a = findAnnot(i, id);
     if (a.type === 'text') {
@@ -2297,7 +2381,7 @@ async function collectNotes() {
   for (let i = 0; i < S.model.pages.length; i++) {
     const mp = S.model.pages[i];
     const annots = mp.annots
-      .filter((a) => ['highlight', 'note', 'text'].includes(a.type))
+      .filter((a) => ['highlight', 'note', 'text', 'remark'].includes(a.type))
       .map((a) => ({ a, pos: annotTop(a) }))
       .sort((p, q) => q.pos.y - p.pos.y || p.pos.x - q.pos.x)
       .map((p) => p.a);
@@ -2310,6 +2394,8 @@ async function collectNotes() {
         items.push({ kind: 'comment', comment: a.contents });
       } else if (a.type === 'text' && a.text?.trim()) {
         items.push({ kind: 'textbox', text: a.text });
+      } else if (a.type === 'remark') {
+        items.push({ kind: 'remark', comment: a.contents, author: a.author, markup: a.kind, text: await remarkText(i, a) });
       }
     }
     pages.push({ number: i + 1, label: labels?.[mp.src] || null, items });
@@ -3422,6 +3508,8 @@ window.addEventListener('keydown', (e) => {
     if (S.editing || S.openNote) {
       commitEdits();
       viewer.focus();
+    } else if (S.openRemark) {
+      closeRemarkPopup();
     } else if (!searchbar.hidden && document.activeElement === searchInput) {
       closeSearch();
     } else if (S.sel) {

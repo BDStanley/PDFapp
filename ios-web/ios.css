@@ -87,7 +87,7 @@ html.ios body.nodoc #fsToggle { opacity: .45; }
     display: grid; grid-template-columns: repeat(2, 28px); grid-auto-rows: 28px; gap: 16px; max-width: none; padding: 2px 12px 0; align-items: center;
   }
   html.ios .swatch { position: relative; width: 28px; height: 28px; }
-  html.ios .swatch::after, html.ios .gcheck::before, html.ios .ann-note::after, html.ios .ann-text .rs::after { content: ''; position: absolute; }
+  html.ios .swatch::after, html.ios .gcheck::before, html.ios .ann-note::after, html.ios .ann-remark::after, html.ios .ann-text .rs::after { content: ''; position: absolute; }
   html.ios .swatch::after { inset: -10px; }
 
   /* The document tabs. */
@@ -125,6 +125,7 @@ html.ios body.nodoc #fsToggle { opacity: .45; }
 
   /* On the page: a comment's icon, a text box's resize handle, the Page Grid's circles, a comment's pop-up. */
   html.ios .ann-note::after { inset: -11px; }
+  html.ios .ann-remark::after { inset: -13px; }
   html.ios .ann-text .rs::after { inset: -8px -15px; }
   html.ios .gcheck::before { inset: -9px; }
   html.ios .note-pop .nh button { width: 44px; height: 44px; padding: 0; font-size: 16px; }

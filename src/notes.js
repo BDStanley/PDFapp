@@ -125,6 +125,11 @@ export function notesMarkdown({ title, fileName, date, pages }) {
         if (it.comment) lines.push('', it.comment.trim());
       } else if (it.kind === 'comment') {
         lines.push(`**Comment:** ${it.comment.trim()}`);
+      } else if (it.kind === 'remark') {
+        // A comment made in another app, on markup such as a strike-out or inserted text.
+        const who = [it.author, it.markup?.toLowerCase()].filter(Boolean).join(', ');
+        if (it.text) lines.push(quote(it.text), '');
+        lines.push(`**Comment${who ? ` (${who})` : ''}:** ${it.comment.trim()}`);
       } else if (it.kind === 'textbox') {
         lines.push(`**Text on the page:** ${it.text.trim()}`);
       }

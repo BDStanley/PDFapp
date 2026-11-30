@@ -2,6 +2,13 @@
 
 PDFapp's versions, newest first. The version is shown in the About box (File tab › About, or F1) on the Mac and on the iPad and iPhone. With every change: raise the version (the last number for a fix, the middle one for a new feature or a visible change) in `package.json` and the Xcode project, and add an entry here (see CLAUDE.md).
 
+## 1.7.0 — 30 November 2026
+- PDFapp now shows comments that someone else wrote in Acrobat or another PDF reader on markup it does not edit itself: replaced and inserted text, strike-outs, underlines, shapes, drawings and stamps. Until now these appeared on the page, but their text could not be read.
+- Each comment has a small marker in its own colour beside the markup. Click it (tap on the iPad and iPhone) to see who wrote it and when, what kind of edit it is, the text it strikes out or marks, and the comment itself. Escape or the ✕ closes it. Right-click (long press on the iPad) offers *Show comment* and *Copy comment*.
+- Acrobat's "replace text" (a strike-out with a comment on what should go there) appears as one comment that quotes the struck-out text.
+- *Copy Notes* and *Save Notes* include these comments, with the author and the text they refer to.
+- These comments are read-only: PDFapp cannot change or delete them, and saving leaves them in the file as they were.
+
 ## 1.6.0 — 16 November 2026
 - The iPad and iPhone app now follows the house style's rules for touch screens, like your other apps. The red tab row is 48 points high, and everything you tap is at least 44 points each way: the tabs, undo and redo, the document tabs and their close buttons, the fields and lists in the ribbon, the menus, the search bar, the outline, the Page Grid's bar and the dialogs' buttons. The colour swatches sit in a 2 × 2 grid on the iPad (one row on the iPhone), spaced so each is easy to hit; small things such as a comment's icon, the Page Grid's circles and the status bar's zoom buttons keep their size but take a tap from a 44-point area round them. The status bar stays thin.
 - Text fields use 16-point type, so iOS no longer zooms in when you tap one.

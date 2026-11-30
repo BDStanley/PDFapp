@@ -19,6 +19,7 @@ PDFapp is based on Uri Simonsohn's [PDFacil](https://github.com/urisohn/PDFacil)
 
 - Open several PDFs at once, each in its own tab, with thumbnails and the document's outline in the sidebar.
 - Highlight text, add comments, and type text onto the page. All of these are saved into the PDF as standard annotations, so other PDF readers show them.
+- Read comments that other people added in Acrobat or another PDF reader to strike-outs, inserted or replaced text, underlines, shapes and drawings. Each has a small comment marker in the colour of its markup; click it (tap on the iPad) to see who wrote it, when, the text it strikes out or marks, and the comment. These comments are read-only: PDFapp leaves them in the file as they are when you save.
 - Search, zoom, and go to a page.
 - Rotate and delete pages, with undo and redo.
 - **Page Grid** (*View* or *Pages* tab, or Ctrl+Shift+G, ⌘⇧G on a Mac): every page as a thumbnail in the main window. Ways to pick pages:
@@ -183,6 +184,7 @@ The tests in `test/` drive the app with [Playwright](https://playwright.dev/), f
 - `test/combine.cjs`: extracting and merging;
 - `test/grid.cjs`: the Page Grid;
 - `test/notes.cjs`: the notes;
+- `test/remarks.cjs`: comments made in other apps (read-only);
 - `test/zotero.cjs`: the Zotero integration, against a stand-in for Zotero's web API (`test/zotero-mock.cjs`);
 - `test/rename-compat.cjs`: that annotations saved under the old name still open;
 - `test/ribbon-fit.cjs`: that every ribbon tab fits on an iPad in portrait and landscape;

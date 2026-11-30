@@ -169,6 +169,9 @@ body.tool-highlight .textLayer ::selection { background: rgba(255, 220, 0, .45);
 .ann-note { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; pointer-events: auto; cursor: pointer; }
 .ann-note svg { width: 22px; height: 22px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
 .ann-note.selected { outline: 2px solid var(--sel); outline-offset: 2px; border-radius: 3px; }
+.ann-remark { position: absolute; width: 18px; height: 18px; margin: -15px 0 0 -3px; pointer-events: auto; cursor: pointer; }
+.ann-remark svg { width: 18px; height: 18px; filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
+.ann-remark.selected { outline: 2px solid var(--sel); outline-offset: 2px; border-radius: 3px; }
 .note-pop {
   position: absolute; z-index: 10; width: 240px; background: #fffbe0; border: 1px solid #d9c66a; border-radius: 6px;
   box-shadow: 0 6px 20px rgba(0,0,0,.25); pointer-events: auto; padding: 6px; display: flex; flex-direction: column; gap: 4px;
@@ -179,6 +182,9 @@ body.tool-highlight .textLayer ::selection { background: rgba(255, 220, 0, .45);
   width: 100%; min-height: 90px; resize: vertical; border: 1px solid #e0d38a; background: #fffef3; border-radius: 4px; padding: 6px;
   font: 13.5px "Jost", system-ui, sans-serif; outline: none; user-select: text;
 }
+.remark-pop { width: 260px; }
+.remark-pop .rq { font-size: 12.5px; color: #6b5d1c; font-style: italic; user-select: text; }
+.remark-pop .rb { font-size: 13.5px; white-space: pre-wrap; user-select: text; max-height: 240px; overflow-y: auto; padding: 2px 2px 4px; }
 .note-tip {
   position: absolute; z-index: 9; max-width: 260px; background: #fffbe0; border: 1px solid #d9c66a; border-radius: 5px; padding: 5px 8px;
   font-size: 12px; white-space: pre-wrap; pointer-events: none; box-shadow: 0 3px 10px rgba(0,0,0,.2);
