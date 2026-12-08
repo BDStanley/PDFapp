@@ -69,7 +69,7 @@ body.ribbon-collapsed .tab.active:not(.peeking) { background: rgba(255,255,255,.
 .panel.active { display: flex; }
 .group { display: flex; flex-direction: column; padding: 0 8px; border-right: 1px solid var(--border); margin: 2px 0 4px; }
 .group .items { display: flex; align-items: flex-start; gap: 2px; flex: 1; }
-.glabel { text-align: center; color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; padding-top: 2px; }
+.glabel { text-align: center; color: var(--muted); font-size: 13px; font-weight: 500; padding-top: 2px; }
 button.big {
   display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px;
   min-width: 58px; height: 66px; padding: 5px 6px 3px; background: none; border: 1px solid transparent; border-radius: 4px;
@@ -230,7 +230,7 @@ body.tool-highlight .textLayer ::selection { background: rgba(255, 220, 0, .45);
 #recentTable col.c-n { width: 44px; }
 #recentTable col.c-dir { width: 32%; }
 #recentTable col.c-time { width: 150px; }
-#recentTable th { position: sticky; top: 0; background: #fff; text-align: left; font-weight: 500; color: var(--muted); padding: 6px 10px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+#recentTable th { position: sticky; top: 0; background: #fff; text-align: left; font-weight: 500; color: var(--muted); padding: 6px 10px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); font-size: 13px; }
 #recentTable td { padding: 7px 10px; border-bottom: 1px solid var(--rule-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #recentTable td.n { color: var(--muted); text-align: right; }
 #recentTable td.dir { direction: rtl; text-align: left; color: var(--muted); }

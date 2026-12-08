@@ -2,6 +2,9 @@
 
 PDFapp's versions, newest first. The version is shown in the About box (File tab › About, or F1) on the Mac and on the iPad and iPhone. With every change: raise the version (the last number for a fix, the middle one for a new feature or a visible change) in `package.json` and the Xcode project, and add an entry here (see CLAUDE.md).
 
+## 1.8.0 — 8 December 2026
+- The names of the ribbon's groups (File, Output, Navigate and so on) and the column headings in the Recent list are now in sentence case instead of small spaced capitals, and a little larger.
+
 ## 1.7.0 — 30 November 2026
 - PDFapp now shows comments that someone else wrote in Acrobat or another PDF reader on markup it does not edit itself: replaced and inserted text, strike-outs, underlines, shapes, drawings and stamps. Until now these appeared on the page, but their text could not be read.
 - Each comment has a small marker in its own colour beside the markup. Click it (tap on the iPad and iPhone) to see who wrote it and when, what kind of edit it is, the text it strikes out or marks, and the comment itself. Escape or the ✕ closes it. Right-click (long press on the iPad) offers *Show comment* and *Copy comment*.
