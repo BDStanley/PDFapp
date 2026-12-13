@@ -1,6 +1,6 @@
 {
   "name": "pdfapp",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "description": "PDFapp - a PDF viewer and editor for researchers",
   "main": "main.js",
   "scripts": {
