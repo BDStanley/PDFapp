@@ -33,7 +33,7 @@
     <div class="panel active compact" data-panel="home">
       <div class="group">
         <div class="items">
-          <button class="big" data-cmd="open" data-icon="open" title="Open a PDF (Ctrl+O)">Open</button>
+          <button class="big" data-cmd="open" data-icon="open" title="Open a PDF, or a JPEG or PNG image (Ctrl+O)">Open</button>
           <button class="big" data-cmd="save" data-icon="save" title="Save (Ctrl+S)">Save</button>
           <button class="big" data-cmd="print" data-icon="print" title="Print (Ctrl+P)">Print</button>
           <button class="big" data-cmd="zotero" data-icon="zotero" title="Open a PDF from your Zotero library">Zotero</button>
@@ -65,7 +65,7 @@
     <div class="panel" data-panel="file">
       <div class="group">
         <div class="items">
-          <button class="big" data-cmd="open" data-icon="open" title="Open a PDF (Ctrl+O)">Open</button>
+          <button class="big" data-cmd="open" data-icon="open" title="Open a PDF, or a JPEG or PNG image (Ctrl+O)">Open</button>
           <button class="big" data-cmd="save" data-icon="save" title="Save (Ctrl+S)">Save</button>
           <button class="big" data-cmd="saveAs" data-icon="saveAs" title="Save as a new file (Ctrl+Shift+S)">Save As</button>
         </div>
@@ -74,7 +74,7 @@
       <div class="group">
         <div class="items">
           <button class="big" data-cmd="print" data-icon="print" title="Print (Ctrl+P)">Print</button>
-          <button class="big" data-cmd="mergePdfs" data-icon="merge" title="Combine several PDFs and JPEG or PNG images into one PDF">Merge PDFs</button>
+          <button class="big" data-cmd="mergePdfs" data-icon="merge" title="Combine PDFs and JPEG or PNG images into one PDF">Merge Files</button>
         </div>
         <div class="glabel">Output</div>
       </div>
@@ -129,7 +129,7 @@
         <div class="items">
           <button class="big toggle" data-cmd="toggleGrid" data-icon="grid" title="Show every page as a thumbnail, to pick pages (Ctrl+Shift+G)">Page Grid</button>
           <button class="big" data-cmd="extractPages" data-icon="extract" title="Save the selected page(s) as a new PDF">Extract Pages</button>
-          <button class="big" data-cmd="mergePdfs" data-icon="merge" title="Combine several PDFs and JPEG or PNG images into one PDF">Merge PDFs</button>
+          <button class="big" data-cmd="mergePdfs" data-icon="merge" title="Combine PDFs and JPEG or PNG images into one PDF">Merge Files</button>
         </div>
         <div class="glabel">Combine</div>
       </div>
@@ -212,7 +212,7 @@
   <!-- Document tabs -->
   <div id="tabbar" hidden>
     <div id="tabList"></div>
-    <button id="tabAdd" data-cmd="open" title="Open another PDF (Ctrl+O)">+</button>
+    <button id="tabAdd" data-cmd="open" title="Open another PDF or image (Ctrl+O)">+</button>
   </div>
 
   <!-- Main area -->
@@ -254,10 +254,10 @@
             <div class="drop-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="m7 9 5-5 5 5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
             </div>
-            <div class="drop-title">Drag and drop PDF files here</div>
+            <div class="drop-title">Drag and drop PDFs or images here</div>
             <div class="drop-or">or</div>
             <button class="primary-btn" data-cmd="open">Select</button>
-            <div class="drop-hint">You can open several files at once.</div>
+            <div class="drop-hint">PDF, JPEG and PNG files. You can open several at once.</div>
           </section>
           <section id="recentBox">
             <div class="recent-head"><span>Recent files</span><span id="recentCount"></span></div>
@@ -272,7 +272,7 @@
           </section>
         </div>
       </div>
-      <div id="dropOverlay" hidden><div>Drop PDF to open</div></div>
+      <div id="dropOverlay" hidden><div>Drop a PDF or image to open</div></div>
     </div>
   </main>
 
@@ -315,8 +315,8 @@
   <div id="mergeDlg" class="dlg" hidden>
     <div class="dlg-card" role="dialog" aria-labelledby="mergeTitle">
       <button class="about-x" data-cmd="closeMerge" title="Close (Esc)">✕</button>
-      <h2 id="mergeTitle">Merge PDFs and images</h2>
-      <p class="dlg-hint">The files are joined in this order. Use the arrows to change it. JPEG and PNG images become one page each.</p>
+      <h2 id="mergeTitle">Merge files</h2>
+      <p class="dlg-hint">Add PDFs and JPEG or PNG images. They are joined in this order, so use the arrows to change it. Each image becomes one page.</p>
       <ol id="mergeList"></ol>
       <div class="dlg-buttons">
         <button data-cmd="mergeAdd">Add files…</button>

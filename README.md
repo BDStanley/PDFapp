@@ -7,7 +7,7 @@ PDFapp is based on Uri Simonsohn's [PDFacil](https://github.com/urisohn/PDFacil)
 - **a macOS version**, built as one app for Apple silicon and Intel Macs;
 - **an iPad version**, with the same features, saving to files anywhere in Files;
 - **Extract Pages**, which saves selected pages as a new PDF;
-- **Merge PDFs**, which joins several PDFs into one;
+- **Merge Files**, which joins several PDFs and JPEG or PNG images into one PDF;
 - **the Page Grid**, which shows every page as a thumbnail in the main window for picking pages;
 - **Copy Notes** and **Save Notes**, which turn highlights and comments into Markdown notes;
 - **Zotero integration**: open PDFs from your Zotero library, with highlights, comments and text boxes saved as Zotero annotations that sync to Zotero on every device;
@@ -31,7 +31,7 @@ PDFapp is based on Uri Simonsohn's [PDFacil](https://github.com/urisohn/PDFacil)
 
   The bar at the top shows what is selected, and *Extract selected…* saves those pages as a new PDF. Right-click for rotating, deleting or extracting, or press Delete to delete. Double-click a page, or press Enter, to read it; Escape closes the grid. A slider sets the size of the thumbnails, and journal page numbers are shown beside the PDF's own where the PDF has them.
 - **Extract Pages** (*Pages* tab): saves the selected pages as a new PDF, picked in the Page Grid or in the side thumbnails (Ctrl- or ⌘-click to add, Shift-click for a run). You can also right-click a thumbnail and choose *Extract … as a new PDF*. With no pages selected, it extracts the current page. The new file includes your unsaved highlights, comments and rotations. The original file is left as it is.
-- **Merge PDFs** (*Pages* or *File* tab, and works with no document open): joins PDFs in an order you set in a dialog. *Add files…* adds PDFs, the arrows change the order, and ✕ removes a file. The open document starts the list, with its unsaved edits, and can be removed too.
+- **Merge Files** (*Pages* or *File* tab, and works with no document open): joins PDFs and JPEG or PNG images (one page each) in an order you set in a dialog. *Add files…* adds them, the arrows change the order, and ✕ removes a file. The open document starts the list, with its unsaved edits, and can be removed too.
 - **Copy Notes** and **Save Notes** (*Comment* tab): turn every highlight, comment and text box in the document into Markdown notes. *Copy Notes* copies them for pasting into any notes app, Word or an email; *Save Notes* saves a `.md` file next to the PDF.
   - Notes are grouped by page, top to bottom, under the page numbers printed in the journal where the PDF has them (for example "Page 245 (PDF page 3)").
   - Each highlight is quoted, followed by any comment on it. Highlight colours are named when the document uses more than one.
@@ -65,7 +65,7 @@ If the connection drops, PDFapp keeps trying, and it will not close the paper wi
 - **Deleting pages:** pages cannot be deleted from a Zotero PDF, because Zotero places annotations by page. Use *Extract Pages* to make a copy without them. Rotating pages works, and *Save* writes the rotation into the PDF in Zotero's storage folder.
 - **Older annotations in the file:** annotations already written into the PDF file (by PDFapp before it was linked, or by another app) stay in the file. Zotero shows them as imported annotations.
 - **Unsupported Zotero annotations:** Zotero's drawings and image annotations are kept in Zotero but not shown in PDFapp, and underlines are shown as highlights.
-- **Notes and copies:** *Copy Notes*, *Save Notes*, *Extract Pages* and *Merge PDFs* include the Zotero annotations. *Save As* makes a copy outside Zotero with all the annotations written into the PDF.
+- **Notes and copies:** *Copy Notes*, *Save Notes*, *Extract Pages* and *Merge Files* include the Zotero annotations. *Save As* makes a copy outside Zotero with all the annotations written into the PDF.
 - **Downloaded PDFs:** PDFapp cannot save changes to the file itself (such as rotation) back to Zotero. The annotations still sync.
 
 
@@ -105,7 +105,7 @@ PDFapp runs on the iPad too, with the same features. The app is the same code as
 **How it differs from the Mac.**
 
 - **Opening:** *Open* shows the Files sheet: pick PDFs anywhere, in iCloud Drive or on the iPad. In Files, you can also choose *Share › PDFapp*, or open a PDF in PDFapp, and it opens there.
-- **Saving:** *Save* writes back to the same file; PDFapp remembers its permission to each file you have opened. *Save As*, *Extract Pages*, *Merge PDFs* and *Save Notes* ask where to put the new file in the Files sheet.
+- **Saving:** *Save* writes back to the same file; PDFapp remembers its permission to each file you have opened. *Save As*, *Extract Pages*, *Merge Files* and *Save Notes* ask where to put the new file in the Files sheet.
 - **When you leave the app:** the iPad may close an app in the background at any time, so PDFapp saves open documents when you switch away from it. A new document that has never been saved stays open with its changes.
 - **Touch:**
   - select text by pressing on it, then tap *Highlight* or *Copy* on the bar above the selection;

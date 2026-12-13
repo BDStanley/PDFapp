@@ -2,6 +2,9 @@
 
 PDFapp's versions, newest first. The version is shown in the About box (File tab › About, or F1) on the Mac and on the iPad and iPhone. With every change: raise the version (the last number for a fix, the middle one for a new feature or a visible change) in `package.json` and the Xcode project, and add an entry here (see CLAUDE.md).
 
+## 1.9.2 — 13 December 2026
+- You can now drag JPEG and PNG images onto PDFapp, as well as PDFs, and they open as PDFs. Until now the drop only accepted PDFs and said so. The start screen now says "Drag and drop PDFs or images here", the Open buttons and the drop overlay mention images, and *Merge PDFs* is now *Merge Files*, with a dialog that says it takes PDFs and images.
+
 ## 1.9.1 — 13 December 2026
 - *Open* now also takes JPEG and PNG images. An image opens as a one-page PDF that is not saved yet; Save asks where to put it, and the image file itself is never changed.
 

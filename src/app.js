@@ -3585,9 +3585,9 @@ window.addEventListener('drop', (e) => {
   e.preventDefault();
   dragDepth = 0;
   $('#dropOverlay').hidden = true;
-  const files = [...(e.dataTransfer?.files || [])].filter((x) => /\.pdf$/i.test(x.name));
+  const files = [...(e.dataTransfer?.files || [])].filter((x) => /\.(pdf|jpe?g|png)$/i.test(x.name));
   if (!files.length) {
-    status('Only PDF files can be opened.');
+    status('Only PDF, JPEG and PNG files can be opened.');
     return;
   }
   (async () => {
