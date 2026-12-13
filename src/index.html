@@ -74,7 +74,7 @@
       <div class="group">
         <div class="items">
           <button class="big" data-cmd="print" data-icon="print" title="Print (Ctrl+P)">Print</button>
-          <button class="big" data-cmd="mergePdfs" data-icon="merge" title="Combine several PDFs into one">Merge PDFs</button>
+          <button class="big" data-cmd="mergePdfs" data-icon="merge" title="Combine several PDFs and JPEG or PNG images into one PDF">Merge PDFs</button>
         </div>
         <div class="glabel">Output</div>
       </div>
@@ -129,7 +129,7 @@
         <div class="items">
           <button class="big toggle" data-cmd="toggleGrid" data-icon="grid" title="Show every page as a thumbnail, to pick pages (Ctrl+Shift+G)">Page Grid</button>
           <button class="big" data-cmd="extractPages" data-icon="extract" title="Save the selected page(s) as a new PDF">Extract Pages</button>
-          <button class="big" data-cmd="mergePdfs" data-icon="merge" title="Combine several PDFs into one">Merge PDFs</button>
+          <button class="big" data-cmd="mergePdfs" data-icon="merge" title="Combine several PDFs and JPEG or PNG images into one PDF">Merge PDFs</button>
         </div>
         <div class="glabel">Combine</div>
       </div>
@@ -315,8 +315,8 @@
   <div id="mergeDlg" class="dlg" hidden>
     <div class="dlg-card" role="dialog" aria-labelledby="mergeTitle">
       <button class="about-x" data-cmd="closeMerge" title="Close (Esc)">✕</button>
-      <h2 id="mergeTitle">Merge PDFs</h2>
-      <p class="dlg-hint">The files are joined in this order. Use the arrows to change it.</p>
+      <h2 id="mergeTitle">Merge PDFs and images</h2>
+      <p class="dlg-hint">The files are joined in this order. Use the arrows to change it. JPEG and PNG images become one page each.</p>
       <ol id="mergeList"></ol>
       <div class="dlg-buttons">
         <button data-cmd="mergeAdd">Add files…</button>

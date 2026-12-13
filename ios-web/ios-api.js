@@ -56,7 +56,7 @@
     // ---- files
     getRecent: async () => (await native('recent')).items || [],
     removeRecent: (p) => native('removeRecent', { path: p }),
-    openDialog: async () => (await native('pick', { multiple: true })).paths || [],
+    openDialog: async (withImages) => (await native('pick', { multiple: true, images: !!withImages })).paths || [],
     readFile: async (p) => {
       if (p.startsWith('mem://')) return await memory.get(p);
       const r = await native('read', { path: p, remember: true }).catch((e) => {

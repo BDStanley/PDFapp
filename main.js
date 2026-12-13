@@ -208,10 +208,12 @@ ipcMain.handle('get-recent', () => readRecent());
 ipcMain.handle('remove-recent', (_e, p) => removeRecent(p));
 ipcMain.handle('app-version', () => app.getVersion());
 
-ipcMain.handle('open-dialog', async () => {
+ipcMain.handle('open-dialog', async (_e, withImages) => {
   const r = await dialog.showOpenDialog(win, {
-    title: 'Open PDF',
-    filters: [{ name: 'PDF files', extensions: ['pdf'] }],
+    title: withImages ? 'Add PDFs and images' : 'Open PDF',
+    filters: withImages
+      ? [{ name: 'PDFs and images', extensions: ['pdf', 'jpg', 'jpeg', 'png'] }]
+      : [{ name: 'PDF files', extensions: ['pdf'] }],
     properties: ['openFile', 'multiSelections'],
   });
   return r.canceled ? [] : r.filePaths;

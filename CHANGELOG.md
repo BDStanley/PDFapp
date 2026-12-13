@@ -2,6 +2,9 @@
 
 PDFapp's versions, newest first. The version is shown in the About box (File tab › About, or F1) on the Mac and on the iPad and iPhone. With every change: raise the version (the last number for a fix, the middle one for a new feature or a visible change) in `package.json` and the Xcode project, and add an entry here (see CLAUDE.md).
 
+## 1.9.0 — 13 December 2026
+- *Merge PDFs* now also takes JPEG and PNG images. Add them in the same list as PDFs, put everything in the order you want, and save one PDF. Each image becomes one page, on A4 (turned sideways for a wide image), with the whole picture shown and not stretched. This works on the Mac, iPad and iPhone.
+
 ## 1.8.0 — 8 December 2026
 - The names of the ribbon's groups (File, Output, Navigate and so on) and the column headings in the Recent list are now in sentence case instead of small spaced capitals, and a little larger.
 

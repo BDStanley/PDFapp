@@ -405,10 +405,28 @@ export async function copyPagesToNew(bytes, indices) {
   return out.save();
 }
 
-// Join whole PDFs, in order. items: [{ name, bytes }]. Encrypted files cannot be copied.
+// Join whole PDFs and JPEG or PNG images (one page each), in order. items: [{ name, bytes }]. Encrypted files cannot be copied.
 export async function mergePdfs(items) {
   const out = await PDFDocument.create();
   for (const it of items) {
+    const b = it.bytes;
+    const isPng = b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47;
+    const isJpg = b[0] === 0xff && b[1] === 0xd8;
+    if (isPng || isJpg) {
+      let img;
+      try {
+        img = isPng ? await out.embedPng(b) : await out.embedJpg(b);
+      } catch (e) {
+        throw new Error(`${it.name} could not be read: ${e?.message || e}.`);
+      }
+      // A page of A4 size (or A4 turned sideways) that holds the whole image, centred and not stretched.
+      const land = img.width > img.height;
+      const [pw, ph] = land ? [841.89, 595.28] : [595.28, 841.89];
+      const k = Math.min(pw / img.width, ph / img.height);
+      const w = img.width * k, h = img.height * k;
+      out.addPage([pw, ph]).drawImage(img, { x: (pw - w) / 2, y: (ph - h) / 2, width: w, height: h });
+      continue;
+    }
     let src;
     try {
       src = await PDFDocument.load(it.bytes, { updateMetadata: false });

@@ -2315,7 +2315,7 @@ $('#mergeList').addEventListener('click', (e) => {
 });
 
 async function mergeAdd() {
-  const list = await api.openDialog();
+  const list = await api.openDialog(true);
   for (const p of list || []) mergeItems.push({ name: p.split(/[\\/]/).pop(), path: p });
   renderMergeList();
 }

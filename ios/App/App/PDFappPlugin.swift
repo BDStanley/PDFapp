@@ -181,7 +181,7 @@ public class PDFappPlugin: CAPPlugin, CAPBridgedPlugin, UIDocumentPickerDelegate
 
     @objc func pick(_ call: CAPPluginCall) {
         DispatchQueue.main.async {
-            let picker = UIDocumentPickerViewController(forOpeningContentTypes: [UTType.pdf], asCopy: false)
+            let picker = UIDocumentPickerViewController(forOpeningContentTypes: (call.getBool("images") ?? false) ? [UTType.pdf, UTType.jpeg, UTType.png] : [UTType.pdf], asCopy: false)
             picker.allowsMultipleSelection = call.getBool("multiple") ?? true
             picker.delegate = self
             self.pendingPick = call

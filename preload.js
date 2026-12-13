@@ -13,7 +13,7 @@ contextBridge.exposeInMainWorld('api', {
   version: () => ipcRenderer.invoke('app-version'),
   getRecent: () => ipcRenderer.invoke('get-recent'),
   removeRecent: (p) => ipcRenderer.invoke('remove-recent', p),
-  openDialog: () => ipcRenderer.invoke('open-dialog'),
+  openDialog: (withImages) => ipcRenderer.invoke('open-dialog', !!withImages),
   readFile: (p) => ipcRenderer.invoke('read-file', p),
   pickFolder: (title, defaultPath) => ipcRenderer.invoke('pick-folder', title, defaultPath),
   zotero: {
