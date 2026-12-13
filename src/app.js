@@ -512,7 +512,7 @@ async function confirmDiscard() {
 }
 
 async function openDialog() {
-  const list = await api.openDialog();
+  const list = await api.openDialog(true);
   for (const p of list || []) await openPath(p);
 }
 
@@ -528,7 +528,20 @@ async function openPath(p) {
   }
   try {
     busy('Opening…');
-    const bytes = await api.readFile(p);
+    let bytes = await api.readFile(p);
+    if (/\.(jpe?g|png)$/i.test(p)) {
+      // An image opens as a one-page PDF that has not been saved yet: Save asks where to put it.
+      const name = p.split(/[\\/]/).pop();
+      bytes = await mergePdfs([{ name, bytes }]);
+      await loadBytes(bytes, p);
+      S.path = null;
+      S.name = name.replace(/\.[^.]*$/, '') + '.pdf';
+      S.savedSnap = null;
+      updateDirty();
+      renderTabs();
+      busy(null);
+      return true;
+    }
     await loadBytes(bytes, p);
     busy(null);
     await autoLinkZotero(p);

@@ -221,7 +221,7 @@ ipcMain.handle('open-dialog', async (_e, withImages) => {
 
 ipcMain.handle('read-file', async (_e, p) => {
   const buf = await fs.promises.readFile(p);
-  addRecent(p);
+  if (/\.pdf$/i.test(p)) addRecent(p);
   return new Uint8Array(buf);
 });
 
